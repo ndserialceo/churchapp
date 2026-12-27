@@ -1,30 +1,15 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  output: "standalone",
-  poweredByHeader: false,
-  typescript: {
-    ignoreBuildErrors: true,
-  },
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
+  swcMinify: true,
   experimental: {
-    serverActions: {},
-  },
-  compilerOptions: {
-    ignoreBuildErrors: true,
-  },
-  async redirects() {
-    return [
-      { source: "/dashboard", destination: "/", permanent: false },
-      { source: "/admin", destination: "/", permanent: false },
-    ];
-  },
-  env: {
-    NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL || "",
-    NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "",
+    // Enable server actions for the form-driven checkout flows
+    serverActionsExternalFiles: [],
   },
 };
+
+// PWA support — the sw.tsx file handles registration
+// The service-worker.js file lives in the /public folder.
+// Use next-pwa for proper caching headers and build injection.
 
 module.exports = nextConfig;
